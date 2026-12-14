@@ -11,6 +11,7 @@
 
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
+<script defer src="cotizador.js"></script>
 </head>
 <body id="inicio">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -139,6 +140,54 @@
  <div class="time"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M12 6v6l4 2"/></svg>Horario por confirmar</div>
  <a  data-reserva class="quote" target="_blank" rel="noopener" href="https://wa.me/573154137032?text=Hola%20JUANDI%20TOUR%2C%20quiero%20cotizar%20transporte%20tur%C3%ADstico%20para%20Aeropuerto%20Internacional%20El%20Ed%C3%A9n.">Cotizar transporte <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
 </article></section>
+<section class="wrap" id="cotizar" hidden aria-labelledby="trip-title">
+  <aside>
+    <div class="eyebrow">Transporte turístico</div>
+    <h2 id="trip-title">Planea tu próxima aventura</h2>
+    <p>Descubre el Quindío a tu ritmo. Cuéntanos a dónde quieres ir y coordinamos el traslado contigo.</p>
+    <p>Solo transporte turístico. No incluye entradas, alimentos, guías ni actividades adicionales.</p>
+    <p>Las tarifas están sujetas a cotización. JUANDI TOUR debe confirmar la disponibilidad. Enviar una solicitud no confirma tu reserva.</p>
+  </aside>
+  <div class="sheet">
+    <form id="trip" autocomplete="off">
+      <small>Paso 1 de 2</small>
+      <h3 tabindex="-1">Cotiza tu viaje personalizado</h3>
+      <p>Completa los campos obligatorios. Usa la hora de Colombia.</p>
+      <div class="fields">
+        <label>Nombre del cliente<input id="client" required maxlength="80" placeholder="Tu nombre"></label>
+        <label>Tipo de grupo<select id="party" required>
+          <option>Individual</option><option>Familiar</option><option>Empresarial</option><option>Turístico</option><option>Otro</option>
+        </select></label>
+        <label class="wide">Tipo de traslado<select id="transfer" required>
+          <option>Ida</option><option>Regreso</option><option>Ida y regreso</option><option>Recorrido personalizado</option>
+        </select></label>
+        <div class="wide" id="stops"><label>Destino turístico<select required id="destination"><option value="">Selecciona un destino</option></select></label></div>
+        <button class="wide" type="button" id="add-stop" hidden>+ Añadir destino</button>
+        <label>Fecha del viaje<input id="day" type="date" required></label>
+        <label>Hora de recogida<input id="hour" type="time" required></label>
+        <label class="wide">Hotel o lugar de recogida<input id="pickup" required maxlength="140" placeholder="Hotel, dirección o punto de encuentro"></label>
+        <div class="wide counts">
+          <label>Adultos<input type="number" inputmode="numeric" id="adults" required min="0" value="1"></label>
+          <label>Niños<input type="number" inputmode="numeric" id="kids" required min="0" value="0"></label>
+          <label>Pasajeros<output id="total" for="adults kids">1</output></label>
+        </div>
+        <label class="wide">Piezas de equipaje (opcional)<input type="number" inputmode="numeric" id="bags" min="0" placeholder="Cantidad de maletas o bolsos"></label>
+        <label class="wide">Observaciones (opcional)<textarea id="notes" rows="2" maxlength="450" placeholder="Por ejemplo, hora de regreso o detalles de tu vuelo"></textarea></label>
+      </div>
+      <button class="btn next">Revisar solicitud →</button>
+    </form>
+    <div id="review" hidden>
+      <small>Paso 2 de 2</small>
+      <h3 tabindex="-1">Revisa tu solicitud</h3>
+      <p>Este es el mensaje para JUANDI TOUR · +57 315 413 7032.</p>
+      <div id="message"></div>
+      <p role="alert" id="warning"></p>
+      <div class="actions"><button class="btn next" id="continue">Continuar a WhatsApp</button><button id="edit">Editar datos</button></div>
+    </div>
+    <p class="privacy">Al continuar, tus datos pasarán a WhatsApp para compartirlos con JUANDI TOUR. Tú decides si envías el mensaje. Esta página no guarda tu solicitud.</p>
+    <button id="clear-trip">Borrar datos</button>
+  </div>
+</section>
 <section id="mapa" class="wrap block"><div class="eyebrow">Explora el Quindío</div><h2>Mapa de recorridos</h2>
 <div id="map" aria-label="Mapa interactivo"></div><p class="map-legend">Las líneas son ilustrativas y no representan las rutas por carretera.</p>
 <a class="more" id="mapa-ilustrado" href="mapa_turistico.jpg" target="_blank" rel="noopener">Abrir mapa turístico ilustrado <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
