@@ -25,7 +25,7 @@
       field.parentElement.firstChild.textContent = 'Destino ' + (i+2);
       field.parentElement.nextElementSibling.setAttribute('aria-label','Quitar destino '+(i+2));
     });
-    add.hidden = !custom || fields.length >= cards.length;
+    add.hidden = !custom || fields.length >= destination.options.length - 1;
     for(const field of fields){
       for(const option of field.options){
         option.disabled = !!option.value && fields.some(other =>
@@ -125,6 +125,28 @@
     validate();
     show(true);
   };
+
+  // El explorador comparte solo identificadores de destinos, nunca datos del viajero.
+  document.addEventListener('trip-places', ({detail}) => {
+    for(const {id,name} of detail) {
+      if(![...destination.options].some(o=>o.value===id)) destination.add(new Option(name,id));
+    }
+  });
+  document.addEventListener('trip-route', ({detail}) => {
+    if(!detail.length || detail.some(id=>![...destination.options].some(o=>o.value===id))) return;
+    stops.querySelectorAll('div').forEach(row=>row.remove());
+    transfer.value = detail.length > 1 ? 'Recorrido personalizado' : 'Ida';
+    destination.value=detail[0];
+    updateStops();
+    for(const id of detail.slice(1)){
+      add.click();
+      selectors().at(-1).value=id;
+      updateStops();
+    }
+    validate();
+    if(location.hash!=='#cotizar') history.pushState(null,'','#cotizar');
+    show(true);
+  });
 
   // Conserva los enlaces de respaldo del HTML si JavaScript no está disponible.
   for(const link of document.querySelectorAll('[data-reserva]')){

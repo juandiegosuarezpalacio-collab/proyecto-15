@@ -32,6 +32,7 @@
   highlight();
 
   function catalog(hash){
+    document.dispatchEvent(new Event('catalog-reset'));
     const panels=all('.catalog');
     const active=panels.find(p=>hash && (p.id===hash || p.querySelector('[id="'+CSS.escape(hash)+'"]'))) || panels[0];
     panels.forEach(p=>p.hidden=p!==active);
@@ -83,34 +84,6 @@
     obs.observe(node);
   }
   all('.reveal').forEach(el=>near(el,()=>el.classList.add('visible')));
-  function initMap(){
-    if (!window.L) return;
-    const P = {
-      "Hotel Campestre Montecarlo":[4.566,-75.751],
-      "Valle de Cocora":[4.637,-75.487],
-      "Salento":[4.637,-75.570],
-      "Filandia":[4.674,-75.659],
-      "Recua":[4.514,-75.646],
-      "Recuca":[4.514,-75.646],
-      "Quimbaya":[4.623,-75.763],
-      "Puerto Alejandría (Balsaje)":[4.509,-75.806],
-      "Termales Santa Rosa":[4.870,-75.542]
-    };
-    const map = L.map('map').setView(P["Hotel Campestre Montecarlo"], 11);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(map);
-    Object.entries(P).forEach(([n,c])=>L.marker(c).addTo(map).bindPopup(n));
-    const colors=['#e63946','#ffd166','#06d6a0','#118ab2'];
-    const routes={
-      A:["Hotel Campestre Montecarlo","Salento","Valle de Cocora","Hotel Campestre Montecarlo"],
-      B:["Hotel Campestre Montecarlo","Filandia","Recua","Quimbaya","Hotel Campestre Montecarlo"],
-      C:["Hotel Campestre Montecarlo","Puerto Alejandría (Balsaje)","Hotel Campestre Montecarlo"]
-    };
-    let i=0; Object.values(routes).forEach(arr=>{
-      const pts=arr.map(p=>P[p]);
-      L.polyline(pts,{color:colors[i%colors.length],weight:4,opacity:.85}).addTo(map); i++;
-    });
-  }
-
   function recurso(url, css = false){
     return new Promise((resolve, reject) => {
       const el = document.createElement(css ? 'link' : 'script');
@@ -124,12 +97,12 @@
     });
   }
 
-  const leaflet = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.';
-  near($('#map'), () => Promise.all([recurso(leaflet + 'css', true), recurso(leaflet + 'js')])
-    .then(initMap).catch(() => {
-      document.getElementById('map').hidden = true;
-      document.querySelector('.map-legend').textContent = 'Mapa interactivo no disponible. Consulta el mapa ilustrado a continuación.';
-    }));
+  document.addEventListener('load-atlas', () => {
+    const leaflet = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.';
+    near($('#map'), () => Promise.all([recurso(leaflet+'css',true),recurso(leaflet+'js')])
+      .then(() => document.dispatchEvent(new Event('atlas-ready')))
+      .catch(() => document.dispatchEvent(new Event('atlas-offline'))));
+  },{once:true});
 
   const qr = document.getElementById('qr-unico');
   const direccion = location.href.split('#')[0];
