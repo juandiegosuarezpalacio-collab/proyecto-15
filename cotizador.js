@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const t = window.jtText || (key=>key);
   const byId = id => document.getElementById(id);
   const form = byId('trip');
   const review = byId('review');
@@ -15,6 +16,11 @@
   for (const card of cards) {
     destination.add(new Option(card.querySelector('h3').textContent.trim(),card.id));
   }
+  // Values remain stable even when visible option labels change language.
+  for(const option of form.querySelectorAll('option')) {
+    option.value=option.value;
+    option.dataset.label=option.textContent;
+  }
   const selectors = () => [...stops.querySelectorAll('select')];
   function updateStops(){
     const custom = transfer.value === 'Recorrido personalizado';
@@ -22,8 +28,8 @@
     fields.slice(1).forEach((field,i) => {
       field.disabled = !custom;
       field.parentElement.parentElement.hidden = !custom;
-      field.parentElement.firstChild.textContent = 'Destino ' + (i+2);
-      field.parentElement.nextElementSibling.setAttribute('aria-label','Quitar destino '+(i+2));
+      field.parentElement.firstChild.textContent = t('Destino')+' ' + (i+2);
+      field.parentElement.nextElementSibling.setAttribute('aria-label',t('Quitar destino')+' '+(i+2));
     });
     add.hidden = !custom || fields.length >= destination.options.length - 1;
     for(const field of fields){
@@ -42,12 +48,13 @@
     field.value = '';
     const remove = document.createElement('button');
     remove.type = 'button';
-    remove.textContent = 'Quitar';
-    remove.onclick = () => { row.remove(); updateStops(); add.focus(); };
+    remove.textContent = t('Quitar');
+    remove.onclick = () => { row.remove(); updateStops(); validate(); add.focus(); };
     label.append('Destino',field);
     row.append(label,remove);
     stops.append(row);
     updateStops();
+    validate();
     field.focus();
   };
 
@@ -57,27 +64,50 @@
   function validate(){
     const [today,now] = clock.format(new Date()).split(' ');
     day.min = today;
+    for(const input of form.querySelectorAll('input,select,textarea')) input.setCustomValidity('');
     hour.setCustomValidity(day.value === today && hour.value && hour.value < now ?
-      'Elige una hora de recogida que no haya pasado en Colombia.' : '');
+      t('Elige una hora de recogida que no haya pasado en Colombia.') : '');
     for(const id of ['client','pickup']){
-      byId(id).setCustomValidity(clean(id) ? '' : 'Completa este campo sin dejarlo en blanco.');
+      byId(id).setCustomValidity(clean(id) ? '' : t('Completa este campo sin dejarlo en blanco.'));
     }
     for(const field of [adults,kids,bags]){
       field.setCustomValidity(!field.value || (/^\d+$/.test(field.value) && Number.isSafeInteger(field.valueAsNumber))
-        ? '' : 'Escribe una cantidad entera de cero o más.');
+        ? '' : t('Escribe una cantidad entera de cero o más.'));
     }
     const total = adults.valueAsNumber + kids.valueAsNumber;
     const valid = adults.validity.valid && kids.validity.valid && Number.isSafeInteger(total);
     byId('total').value = valid ? total : '—';
-    if(valid && total === 0) adults.setCustomValidity('Indica al menos un pasajero.');
-    if(!valid && adults.validity.valid && kids.validity.valid) adults.setCustomValidity('Revisa el total de pasajeros.');
+    if(valid && total === 0) adults.setCustomValidity(t('Indica al menos un pasajero.'));
+    if(!valid && adults.validity.valid && kids.validity.valid) adults.setCustomValidity(t('Revisa el total de pasajeros.'));
+    for(const input of form.querySelectorAll('input,select,textarea')){
+      if(input.disabled || input.validity.customError) continue;
+      if(input.validity.valueMissing) input.setCustomValidity(t('Completa este campo sin dejarlo en blanco.'));
+      else if(input===day && input.validity.rangeUnderflow) input.setCustomValidity(t('Elige hoy o una fecha posterior.'));
+      else if(!input.validity.valid) input.setCustomValidity(t('Revisa este campo.'));
+    }
+    byId('share-trip').disabled=!selectors().some(field=>!field.disabled && field.value);
   }
   form.oninput = form.onchange = validate;
   day.onfocus = validate;
   function compose(){
     const route = selectors().filter(el=>!el.disabled).map(el=>el.selectedOptions[0].textContent);
+    if(document.documentElement.lang==='en') return [
+      'Hello JUANDI TOUR, my name is '+clean('client')+'. I’d like a transport quote.',
+      'Preferred language: English',
+      '', 'Transfer: '+t(transfer.value),
+      'Destinations: '+route.join(' → '),
+      'Travel date: '+day.value,
+      'Pickup: '+hour.value+' (Colombia time)',
+      'Location: '+clean('pickup'),
+      '', 'Group: '+t(byId('party').value),
+      'Passengers: '+byId('total').value+' (adults: '+adults.value+', children: '+kids.value+')',
+      'Pieces of luggage: '+(bags.value || 'Not specified'),
+      'Notes: '+(clean('notes') || 'None'),
+      '', 'Could you confirm the fare and availability?'
+    ].join('\n');
     return [
       'Hola JUANDI TOUR, soy '+clean('client')+'. Quisiera cotizar transporte turístico.',
+      'Idioma preferido: español',
       '', 'Traslado: '+transfer.value,
       'Destino(s): '+route.join(' → '),
       'Fecha: '+day.value.split('-').reverse().join('/'),
@@ -129,7 +159,11 @@
   // El explorador comparte solo identificadores de destinos, nunca datos del viajero.
   document.addEventListener('trip-places', ({detail}) => {
     for(const {id,name} of detail) {
-      if(![...destination.options].some(o=>o.value===id)) destination.add(new Option(name,id));
+      if(![...destination.options].some(o=>o.value===id)) {
+        const option=new Option(t(name),id);
+        option.dataset.label=name;
+        destination.add(option);
+      }
     }
   });
   document.addEventListener('trip-route', ({detail}) => {
@@ -148,6 +182,21 @@
     show(true);
   });
 
+  document.addEventListener('jt-language',()=>{
+    for(const option of form.querySelectorAll('option[data-label]')) option.textContent=t(option.dataset.label);
+    for(const button of stops.querySelectorAll('button')) button.textContent=t('Quitar');
+    updateStops();
+    validate();
+    if(!review.hidden) byId('message').textContent=compose();
+  });
+  byId('share-trip').onclick=()=>{
+    const fields=selectors().filter(field=>!field.disabled);
+    if(fields.some(field=>!field.value)){
+      fields.find(field=>!field.value).reportValidity();
+      return;
+    }
+    document.dispatchEvent(new CustomEvent('share-stops',{detail:fields.map(field=>field.value)}));
+  };
   // Conserva los enlaces de respaldo del HTML si JavaScript no está disponible.
   for(const link of document.querySelectorAll('[data-reserva]')){
     link.href = '#cotizar';

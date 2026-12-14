@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const t = window.jtText || (key=>key);
   const el = id => document.getElementById(id);
   const emit = (event,detail) => document.dispatchEvent(new CustomEvent(event,{detail}));
   const cards = [...document.querySelectorAll('article.card')];
@@ -53,8 +54,8 @@
     current=(index+list.length)%list.length;
     const photo=list[current];
     large.src=photo.src;
-    large.alt=photo.alt;
-    el('caption').textContent=(current+1)+' / '+list.length+' · '+photo.alt;
+    large.alt=t(photo.alt);
+    el('caption').textContent=(current+1)+' / '+list.length+' · '+t(photo.alt);
     if(!viewer.open) viewer.showModal();
     zoom(1);
   }
@@ -140,20 +141,20 @@
     active=places.get(id);
     picker.value=id;
     const p=active;
-    el('spot-title').textContent=p.name;
-    el('kind').textContent=p.category;
-    el('description').textContent=p.summary;
+    el('spot-title').textContent=t(p.name);
+    el('kind').textContent=t(p.category);
+    el('description').textContent=t(p.summary);
     el('spot-img').hidden=!p.photo;
     if(p.photo){
       el('spot-img').src=p.photo;
-      el('spot-img').alt=p.alt;
+      el('spot-img').alt=t(p.alt);
     }
-    el('location-status').textContent=p.coords?'Referencia de zona · Confirma el punto de encuentro.':'Ubicación pendiente de verificación. Sin marcador.';
+    el('location-status').textContent=t(p.coords?'Referencia de zona · Confirma el punto de encuentro.':'Ubicación pendiente de verificación. Sin marcador.');
     el('google').hidden=!p.coords;
     if(p.coords) el('google').href=google('search',{query:p.coords.join(',')});
     else el('google').removeAttribute('href');
     el('explore').href='#'+(p.card||'traslados');
-    el('explore').textContent=p.card?'Explorar destino':'Ver traslados';
+    el('explore').textContent=t(p.card?'Explorar destino':'Ver traslados');
     if(map) markers.forEach(m=>m.closeTooltip());
     if(map && p.coords){
       if(focus) map.setView(p.coords,13,{animate:false});
@@ -169,7 +170,7 @@
   picker.onchange=()=>selectPlace(picker.value,true);
   function paint(){
     el('append').disabled=route.includes(active);
-    el('append').textContent=route.includes(active)?'Parada añadida':'Añadir a mi recorrido';
+    el('append').textContent=t(route.includes(active)?'Parada añadida':'Añadir a mi recorrido');
     for(const [id,m] of markers){
       const index=route.indexOf(places.get(id));
       m.setZIndexOffset(id===active.id?1000:0);
@@ -185,25 +186,26 @@
     const bounds=(points.length?points:[...places.values()].filter(p=>p.coords)).map(p=>p.coords);
     map.fitBounds(bounds,{padding:[30,34],maxZoom:13,animate:false});
   }
-  function render(){
+  function render(refit=true){
     const list=el('itinerary');
     list.replaceChildren();
     route.forEach((p,i)=>{
       const item=document.createElement('li');
       const remove=document.createElement('button');
-      remove.textContent='Quitar';
-      remove.setAttribute('aria-label','Quitar '+p.name);
+      remove.textContent=t('Quitar');
+      remove.setAttribute('aria-label',t('Quitar')+' '+t(p.name));
       remove.onclick=()=>{
         route.splice(i,1);
         render();
         (list.children[Math.min(i,route.length-1)]?.firstElementChild||picker).focus();
       };
-      item.append(p.name+(p.coords?'':' · Ubicación pendiente'),remove);
+      item.append(t(p.name)+(p.coords?'':' · '+t('Ubicación pendiente')),remove);
       list.append(item);
     });
     const missing=route.some(p=>!p.coords);
-    el('route-status').textContent=route.length ? 'Paradas en orden de selección · '+route.length :
-      'Añade destinos para organizar tu traslado.';
+    el('route-status').textContent=route.length ? t('Paradas en orden de selección')+' · '+route.length :
+      t('Añade destinos para organizar tu traslado.');
+    el('share-route').hidden=!route.length;
     el('send-route').disabled=!route.length;
     const external=el('directions');
     external.hidden=missing || route.length<2 || route.length>5;
@@ -213,13 +215,56 @@
       if(pts.length>2) args.waypoints=pts.slice(1,-1).join('|');
       external.href=google('dir',args);
     } else external.removeAttribute('href');
-    if(route.length>5 || missing) el('route-status').textContent+=' · Navegación externa disponible para 2 a 5 zonas verificadas.';
+    if(route.length>5 || missing) el('route-status').textContent+=' · '+t('Navegación externa disponible para 2 a 5 zonas verificadas.');
     if(map){
       line.setLatLngs(route.slice(1).flatMap((p,i)=>p.coords&&route[i].coords?[[route[i].coords,p.coords]]:[]));
-      fit();
+      if(refit) fit();
     }
     paint();
   }
+  el('share-place').hidden=false;
+  el('share-place').onclick=()=>emit('share-stops',[active.id]);
+  el('share-route').onclick=()=>emit('share-stops',route.map(p=>p.id));
+  document.addEventListener('open-route',({detail})=>{
+    if(!detail.every(id=>places.has(id))) return;
+    route.splice(0,route.length,...detail.map(id=>places.get(id)));
+    selectPlace(route[0].id);
+    render();
+    el('mapa').scrollIntoView();
+  });
+  let mapNotice='';
+  function notice(text){
+    mapNotice=text;
+    document.querySelector('.map-legend').textContent=t(text);
+  }
+  function languageMap(){
+    if(mapNotice) notice(mapNotice);
+    for(const [id,marker] of markers){
+      const name=t(places.get(id).name);
+      marker.setTooltipContent(name);
+      const node=marker.getElement();
+      node.title=name;
+      node.setAttribute('aria-label',name);
+    }
+    for(const [sign,label] of [['in','Acercar'],['out','Alejar']]){
+      const control=el('map').querySelector('.leaflet-control-zoom-'+sign);
+      if(control){
+        control.title=t(label);
+        control.setAttribute('aria-label',t(label));
+      }
+    }
+  }
+  document.addEventListener('jt-language',()=>{
+    for(const option of picker.options){
+      const p=places.get(option.value);
+      option.textContent=t(p.name)+(p.coords?'':' · '+t('Pendiente'));
+    }
+    themes.forEach((name,i)=>theme.options[i+1].textContent=t(name));
+    languageMap();
+    selectPlace(active.id);
+    render(false);
+    if(viewer.open) display(current);
+  });
   el('append').onclick=()=>{if(!route.includes(active)) route.push(active);render();};
   el('single').onclick=()=>emit('trip-route',[active.id]);
   el('send-route').onclick=()=>emit('trip-route',route.map(p=>p.id));
@@ -235,7 +280,7 @@
   };
   function offline(){
     el('map').hidden=el('overview').hidden=true;
-    document.querySelector('.map-legend').textContent='Mapa no disponible. Puedes usar la lista, cotizar o abrir el mapa ilustrado.';
+    notice('Mapa no disponible. Puedes usar la lista, cotizar o abrir el mapa ilustrado.');
     markers.clear();
     map=null;
   }
@@ -248,7 +293,7 @@
       const layer=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
         maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       });
-      layer.on('tileerror',()=>{document.querySelector('.map-legend').textContent='Cartografía incompleta. Usa el selector. Las líneas son ilustrativas.';});
+      layer.on('tileerror',()=>{notice('Cartografía incompleta. Usa el selector. Las líneas son ilustrativas.');});
       layer.addTo(map);
       for(const p of places.values()){
         if(!p.coords) continue;
@@ -267,6 +312,7 @@
         });
         markers.set(p.id,marker);
       }
+      languageMap();
       render();
       new ResizeObserver(()=>{map?.invalidateSize();fit();}).observe(el('map'));
     }catch{offline();}

@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const t = window.jtText || (key=>key);
   const $ = s => document.querySelector(s);
   const all = s => [...document.querySelectorAll(s)];
   const header = $('header');
@@ -73,9 +74,6 @@
   function review(i){opinions.forEach((item,n)=>item.hidden=n!==i);}
   review(0);
   carousel('#opinions',opinions.length,review);
-  const season={2:'San Valentín',10:'Halloween',12:'Navidad'}[new Date().getMonth()+1];
-  if(season) $('#season').textContent=season+' · Consulta las promociones de temporada por WhatsApp.';
-
   function near(node,action){
     if(!window.IntersectionObserver) return action();
     const obs=new IntersectionObserver(entries=>{
@@ -105,20 +103,24 @@
   },{once:true});
 
   const qr = document.getElementById('qr-unico');
-  const direccion = location.href.split('#')[0];
+  // The web QR keeps the original path, never the visitor's marketing parameters.
+  const permanent = new URL(location.href);
+  permanent.hash='';
+  permanent.search='';
+  const direccion = permanent.href;
   near(qr, () => recurso('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js')
     .then(() => new QRCode(qr, {text: direccion, width: 160, height: 160}))
     .catch(() => {
       const enlace = document.createElement('a');
       enlace.href = direccion;
       enlace.className = 'btn secondary';
-      enlace.textContent = 'Abrir página web';
+      enlace.textContent = t('Abrir página web');
       qr.replaceChildren(enlace);
     }));
 
   document.getElementById('reviews').addEventListener('click', event => {
     const frame = document.createElement('iframe');
-    frame.title = 'Reseñas del Hotel Campestre Montecarlo';
+    frame.title = t('Reseñas del Hotel Campestre Montecarlo');
     frame.width = Math.min(500, document.getElementById('reviews-panel').clientWidth);
     frame.height = 500;
     frame.style.maxWidth = '100%';

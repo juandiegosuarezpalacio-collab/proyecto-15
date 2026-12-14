@@ -10,9 +10,20 @@
 
 
 <link rel="stylesheet" href="style.css">
+<meta name="referrer" content="strict-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JUANDI TOUR">
+<meta property="og:title" content="Descubre la magia del Eje Cafetero con JUANDI TOUR">
+<meta property="og:description" content="Explora el Quindío, organiza tu recorrido y cotiza transporte turístico.">
+<meta property="og:image" content="https://juandiegosuarezpalacio-collab.github.io/proyecto-15/cocora.jpg">
+<meta property="og:image:alt" content="Palmas del Valle de Cocora, Quindío">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="idiomas.js"></script>
+<script defer src="campanas.js"></script>
 <script defer src="app.js"></script>
 <script defer src="cotizador.js"></script>
 <script defer src="explorador.js"></script>
+<script defer src="internacional.js"></script>
 </head>
 <body id="inicio">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -20,6 +31,10 @@
 <nav id="menu" aria-label="Menú principal">
 <a href="#inicio">Inicio</a><a href="#tours">Destinos</a><a href="#parques">Parques</a><a href="#nosotros">Nosotros</a><a href="#traslados">Traslados</a><a href="#mapa">Mapa</a><a href="#contacto">Contacto</a>
 </nav>
+<div id="languages" role="group" aria-label="Idioma" hidden>
+<button lang="es" aria-label="Español" aria-pressed="true">ES</button>
+<button lang="en" aria-label="English" aria-pressed="false">EN</button>
+</div>
 <a id="fab-whatsapp" aria-label="Cotizar por WhatsApp" data-reserva class="btn outline" target="_blank" rel="noopener" href="https://wa.me/573154137032?text=Hola%20JUANDI%20TOUR%2C%20quiero%20cotizar%20transporte%20tur%C3%ADstico."><svg class="wa" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M12 2a10 10 0 0 0-8.94 14.56L2 22l5.6-1.49A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 6.86 12.14l-.2.3a8 8 0 0 1-10.7 2.3l-.3-.2-.2.06-2.74.73.73-2.74.06-.2-.2-.3A8 8 0 0 1 12 4Zm-3.18 3.82c.2 0 .46.01.71.54l.5 1.1c.07.14.12.3.02.47-.16.28-.34.46-.5.62-.17.18-.34.34-.15.68.18.34.8 1.3 1.86 2.1 1.27.92 2.27 1.22 2.6 1.34.33.12.53.1.72-.12.2-.22.83-.97 1.05-1.24.22-.27.42-.22.71-.13.3.1 1.9.9 2.22 1.06.31.16.52.24.6.38.08.14.08.82-.19 1.6-.27.78-1.54 1.48-2.11 1.52-.57.04-1.07-.06-1.77-.28A12.4 12.4 0 0 1 9.9 15.5c-1.3-1.02-2.1-2.24-2.36-2.6-.26-.36-.63-.96-.74-1.56-.1-.6.09-1.12.2-1.36.11-.24.26-.33.45-.4.2-.07.37-.1.37-.1Z"/>
   </svg><span>WhatsApp</span></a>
@@ -28,7 +43,7 @@
 <main id="main">
 <section class="hero">
 <img id="scene" src="assets/cocora-wide.webp" srcset="assets/cocora.webp 800w, assets/cocora-wide.webp 1600w" sizes="100vw" fetchpriority="high" alt="">
-<template id="video-publicitario"><video muted playsinline controls preload="none"></video></template>
+
 <div class="wrap intro">
 <div class="eyebrow">Quindío · Colombia</div>
 <h1>Descubre la magia<br>del <em>Eje Cafetero</em></h1>
@@ -37,6 +52,7 @@
 </div>
 <div class="wrap panorama"><div class="controls" id="gallery"><button aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div><div class="counter">01 <i></i> 03</div><span aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 0-6 0a3 3 0 1 0 6 0"/></svg><b>Valle de Cocora</b></span></div>
 </section>
+<section id="campaign" hidden class="wrap"><p></p><a class="more" href="#cotizar">Cotiza tu viaje →</a></section>
 <section class="wrap block" id="tours">
 <div class="eyebrow">Elige tu recorrido</div>
 <div class="row"><h2>Descubre el Eje Cafetero a tu ritmo</h2><div class="filters"><a href="#tours-list">Tours</a><a href="#parques">Parques</a><a href="#paquetes">Paquetes</a><a href="#otros">Más destinos</a></div></div>
@@ -130,13 +146,21 @@
 </div><a class="more" href="#traslados">Traslados aeroportuarios <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></section>
 <section class="forest" id="nosotros"><div class="wrap block">
 <div class="eyebrow">Nuestra empresa</div>
-<h2>Los campeones viajan con JUANDI TOUR.</h2>
+<h2 id="slogan">Los campeones viajan con JUANDI TOUR.</h2>
 <p>Somos tu aliado local para recorrer el Quindío. Coordinamos el transporte turístico desde el Hotel Campestre Montecarlo hasta los pueblos, parques y fincas del Eje Cafetero.</p>
 <div class="grid" id="confianza">
 <div><h3>Nuestra flota</h3><p>¿Viajas en familia o en grupo? Indica cuántas personas viajan y cuánto equipaje llevan para consultar el vehículo disponible.</p><a  data-reserva class="more" target="_blank" rel="noopener" href="https://wa.me/573154137032?text=Hola%20JUANDI%20TOUR%2C%20quiero%20cotizar%20transporte%20tur%C3%ADstico%20para%20mi%20grupo.">Consultar vehículo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
 <div id="porque"><h3>Atención personalizada</h3><p>Coordina la recogida, las paradas y el regreso directamente con JUANDI TOUR por WhatsApp.</p><a  data-reserva class="more" target="_blank" rel="noopener" href="https://wa.me/573154137032?text=Hola%20JUANDI%20TOUR%2C%20quiero%20cotizar%20transporte%20tur%C3%ADstico.">Hablar con el equipo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
 <div><img src="logo_hotel_montecarlo.png" width="130" height="78" loading="lazy" alt="Hotel Campestre Montecarlo"><p>Hotel Campestre Montecarlo, aliado estratégico y punto de salida.</p></div>
 </div></div></section>
+<section id="film" class="wrap block" hidden>
+  <div class="eyebrow">Video oficial</div><h2>Los campeones viajan con JUANDI TOUR.</h2>
+  <div class="player">
+    <video id="video-publicitario" playsinline controls preload="none" aria-label="Video oficial" hidden></video>
+    <button id="play"><img alt="" loading="lazy"><span>Reproducir video</span></button>
+  </div>
+  <p role="status" hidden>Video no disponible.</p>
+</section>
 <section id="traslados" class="wrap block"><div class="eyebrow">Conexiones</div><h2>Traslados aeroportuarios</h2>
 <a id="pei" href="#mapa" class="more" hidden>Explorar el Aeropuerto Internacional Matecaña →</a><article id="aeropuerto" class="card reveal">
  <img loading="lazy" width="800" height="500" src="assets/aeropuerto.webp" alt="Aeropuerto Internacional El Edén">
@@ -147,7 +171,7 @@
 <section class="wrap" id="cotizar" hidden aria-labelledby="trip-title">
   <aside>
     <div class="eyebrow">Transporte turístico</div>
-    <h2 id="trip-title">Planea tu próxima aventura</h2>
+    <h2 id="trip-title">Tu próxima aventura comienza aquí</h2>
     <p>Descubre el Quindío a tu ritmo. Cuéntanos a dónde quieres ir y coordinamos el traslado contigo.</p>
     <p>Solo transporte turístico. No incluye entradas, alimentos, guías ni actividades adicionales.</p>
     <p>Las tarifas están sujetas a cotización. JUANDI TOUR debe confirmar la disponibilidad. Enviar una solicitud no confirma tu reserva.</p>
@@ -189,7 +213,7 @@
       <div class="actions"><button class="btn next" id="continue">Continuar a WhatsApp</button><button id="edit">Editar datos</button></div>
     </div>
     <p class="privacy">Al continuar, tus datos pasarán a WhatsApp para compartirlos con JUANDI TOUR. Tú decides si envías el mensaje. Esta página no guarda tu solicitud.</p>
-    <button id="clear-trip">Borrar datos</button>
+    <button id="share-trip" type="button" hidden>Compartir recorrido</button><button id="clear-trip">Borrar datos</button>
   </div>
 </section>
 <section id="mapa" class="wrap block">
@@ -212,7 +236,7 @@
         <p id="location-status"></p>
         <div class="map-links"><a id="explore">Explorar destino</a><a id="google" rel="noopener noreferrer" target="_blank">Google Maps</a></div>
         <button class="btn" id="append">Añadir a mi recorrido</button>
-        <button class="text-action" id="single">Cotizar transporte</button>
+        <button class="text-action" id="share-place" hidden>Compartir destino</button><button class="text-action" id="single">Cotizar transporte</button>
       </div>
     </div>
   </div>
@@ -229,7 +253,7 @@
     <ol id="itinerary"></ol>
     <p>Solo transporte turístico. No incluye entradas, alimentación, guías ni actividades adicionales.</p>
     <div class="actions"><button class="btn gold" id="send-route">Cotizar mi recorrido →</button>
-    <a id="directions" rel="noopener noreferrer" target="_blank">Consultar ruta en Google Maps</a></div>
+    <button id="share-route" hidden>Compartir recorrido</button><a id="directions" rel="noopener noreferrer" target="_blank">Consultar ruta en Google Maps</a></div>
   </div>
   <noscript>Activa JavaScript para crear un recorrido o consulta el mapa ilustrado.</noscript>
   <div class="illustration">
@@ -253,12 +277,23 @@
 <div aria-live="polite" id="testi-track"><div class="testi"><strong>Camila G.</strong> “¡Excelente servicio! La Recua fue imperdible y el guía un 10/10.”</div><div class="testi"><strong>Andrés M.</strong> “Cocora y Salento bien optimizados. Llegamos temprano a los miradores.”</div><div class="testi"><strong>Laura P.</strong> “Rápidos respondiendo por WhatsApp. Todo seguro y muy amables.”</div><div class="testi"><strong>Santiago R.</strong> “Los paisajes fueron increíbles y la logística impecable.”</div><div class="testi"><strong>Valentina L.</strong> “Muy puntuales, el transporte cómodo y la atención excelente.”</div><div class="testi"><strong>Carlos T.</strong> “Recomiendo 100%. Viajamos en familia y fue inolvidable.”</div><div class="testi"><strong>Isabela M.</strong> “Me encantó el tour cafetero, muy educativo y divertido.”</div><div class="testi"><strong>Felipe R.</strong> “Excelente atención al cliente, nos sentimos cuidados todo el tiempo.”</div></div>
 <div id="fb-reviews"><a href="https://www.facebook.com/hotelcampestremontecarlo">Facebook del hotel</a> · <button id="reviews">Mostrar reseñas del hotel</button><div id="reviews-panel"></div></div></section>
 <section class="wrap block" id="faq"><h2>Preguntas frecuentes</h2><details><summary>¿Qué cubre la cotización?</summary><p>Solo el transporte turístico. No incluye entradas, alimentación, guías ni actividades.</p></details><details><summary>¿Puedo viajar en familia?</summary><p>Sí. Cuéntanos cuántos adultos y niños viajan para coordinar el transporte.</p></details><details><summary>¿Qué pasa si llueve?</summary><p>Consulta por WhatsApp los ajustes posibles al recorrido.</p></details><details><summary>¿Cómo consulto las condiciones de seguridad?</summary><p>Solicita información sobre el vehículo, el conductor y las coberturas antes de reservar.</p></details></section></main>
+<dialog id="sharing" aria-labelledby="sharing-title">
+  <h3 id="sharing-title">Compartir enlace</h3>
+  <p id="share-name"></p><p id="anonymous">Solo se comparten los destinos en el orden elegido.</p>
+  <input aria-label="Compartir enlace" id="public-link" readonly>
+  <div class="actions"><button id="copy" class="btn gold">Copiar enlace</button><a target="_blank" rel="noopener noreferrer" id="share-wa">WhatsApp</a></div>
+  <p role="status"></p><button id="dismiss" class="text-action">Cerrar ×</button>
+</dialog>
 <footer id="contacto"><div class="wrap block">
 <div class="eyebrow">Contacto</div><h2>Hablemos de tu viaje</h2>
 <div class="grid"><div><a class="brand" href="#inicio">JUANDI <span>TOUR</span></a><p>Hotel Campestre Montecarlo<br>Quindío, Colombia</p><a id="contact-whatsapp" data-reserva class="btn outline" target="_blank" rel="noopener" href="https://wa.me/573154137032?text=Hola%20JUANDI%20TOUR%2C%20quiero%20cotizar%20transporte%20tur%C3%ADstico."><svg class="wa" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M12 2a10 10 0 0 0-8.94 14.56L2 22l5.6-1.49A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 6.86 12.14l-.2.3a8 8 0 0 1-10.7 2.3l-.3-.2-.2.06-2.74.73.73-2.74.06-.2-.2-.3A8 8 0 0 1 12 4Zm-3.18 3.82c.2 0 .46.01.71.54l.5 1.1c.07.14.12.3.02.47-.16.28-.34.46-.5.62-.17.18-.34.34-.15.68.18.34.8 1.3 1.86 2.1 1.27.92 2.27 1.22 2.6 1.34.33.12.53.1.72-.12.2-.22.83-.97 1.05-1.24.22-.27.42-.22.71-.13.3.1 1.9.9 2.22 1.06.31.16.52.24.6.38.08.14.08.82-.19 1.6-.27.78-1.54 1.48-2.11 1.52-.57.04-1.07-.06-1.77-.28A12.4 12.4 0 0 1 9.9 15.5c-1.3-1.02-2.1-2.24-2.36-2.6-.26-.36-.63-.96-.74-1.56-.1-.6.09-1.12.2-1.36.11-.24.26-.33.45-.4.2-.07.37-.1.37-.1Z"/>
   </svg>+57 315 413 7032</a><p id="season"></p>
-<div id="compartir">Compartir<br><a href="https://www.facebook.com/sharer/sharer.php?u=https://juanditour.com" target="_blank" rel="noopener" style="margin:0 10px">Facebook</a> · <a href="https://api.whatsapp.com/send?text=Mira%20este%20tour:%20https://juanditour.com" target="_blank" rel="noopener" style="margin:0 10px">WhatsApp</a> · <a href="https://twitter.com/intent/tweet?url=https://juanditour.com&text=Recomiendo%20este%20tour" target="_blank" rel="noopener" style="margin:0 10px">X/Twitter</a></div></div>
-<div><a href="https://www.instagram.com/juanditour" target="_blank" rel="noopener">Instagram @juanditour</a><img src="instagram_qr.png" width="160" height="224" loading="lazy" alt="QR de Instagram"></div>
+<div id="compartir">
+<button id="share-page">Compartir página</button>
+<a id="share-fb" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener noreferrer">Facebook</a>
+<a id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">X/Twitter</a>
+</div></div>
+<div><a class="instagram" href="https://www.instagram.com/juanditour" target="_blank" rel="noopener">Instagram @juanditour</a><img src="instagram_qr.png" width="160" height="224" loading="lazy" alt="QR de Instagram"></div>
 <div>Escanea para abrir la web<div id="qr-unico"></div></div>
 </div></div></footer></body></html>

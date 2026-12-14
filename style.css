@@ -247,3 +247,42 @@ body:has(#viewer[open]){overflow:hidden}
 #example{display:block;width:min(100%,480px);font:inherit;padding:12px;margin-top:8px;color:var(--green);border-radius:10px}
 #mapa button:focus-visible{outline-offset:2px}
 #mapa #map .leaflet-control-attribution{font-size:11px}
+
+/* Language, sharing and official media */
+#languages{display:flex;border:1px solid #ffffff85;border-radius:30px;align-items:center}
+#languages button{min-width:44px;height:44px;color:white;font-size:14px;font-weight:700;border-radius:24px}
+#languages [aria-pressed=true]{color:var(--green);background:#f3d497}
+.bar #fab-whatsapp{margin-left:0}
+#languages button:focus-visible{outline-offset:1px}
+@media(max-width:1160px){
+ .bar nav{gap:12px}
+ #fab-whatsapp span{display:none}
+ #fab-whatsapp{width:44px;padding:0}
+}
+@media(max-width:960px){#languages{margin-left:auto}}
+@media(max-width:400px){
+ .bar{width:97%;gap:2px}
+ .bar .brand{font-size:clamp(14px,4.3vw,17px);letter-spacing:0}
+}
+#compartir,.instagram,.share-card,#share-route,#share-trip{font-weight:650}
+#compartir{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#compartir button,#share-route,#share-trip,.share-card{min-height:44px}
+#compartir button,#share-route,#share-trip,.share-card:hover{text-decoration:underline;text-underline-offset:4px}
+#share-route{color:#ffe1a1}
+#share-trip{margin-right:18px}
+.share-card{text-align:left;color:#586459;font-size:14px}
+.instagram{border:1px solid #ffffff88;border-radius:30px;padding:12px 20px}
+#sharing{width:min(92vw,490px);max-height:88dvh;border:none;border-radius:20px;background:var(--paper);padding:clamp(18px,4vw,32px);color:var(--green);overflow-wrap:anywhere}
+#sharing::backdrop{background:#061b16b5}
+#sharing input{min-width:0;width:100%;border:1px solid #74877a;border-radius:8px;padding:12px;background:white;font:inherit}
+#sharing .actions{flex-wrap:wrap;margin-top:20px}
+#sharing .gold:hover{background:#f5d291}
+#share-name{font-weight:650}
+#campaign{padding-block:16px}
+.player{position:relative;aspect-ratio:16/9;background:var(--green);border-radius:20px;overflow:hidden}
+.player.portrait{aspect-ratio:9/16;width:min(100%,45svh);margin:auto}
+.player video,#play,#play img{width:100%;height:100%}
+#play img{object-fit:cover;opacity:.62}
+#play span{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);border-radius:44px;background:#f3d497;color:var(--green);padding:14px 24px;font-weight:700}
+#play span:before{content:'▶ ';font-size:18px}
+#play:focus-visible{outline-offset:-6px}
