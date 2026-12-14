@@ -6,11 +6,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juandi Tour – Transporte Turístico Seguro en el Quindío</title>
-<meta name="description" content="Tours inolvidables en el Eje Cafetero: transporte turístico seguro, guías locales y experiencias auténticas. Reserva fácil por WhatsApp.">
+<meta name="description" content="Tours inolvidables en el Eje Cafetero: transporte turístico seguro, traslados y recorridos por el Quindío. Reserva fácil por WhatsApp.">
 
 <link rel="preconnect" href="https://unpkg.com">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
 
 <style>
 :root{
@@ -43,17 +43,17 @@ nav.top{display:flex;flex-wrap:wrap;gap:10px;padding:12px 16px;background:#fff;b
 nav.top a{text-decoration:none;padding:10px 14px;border-radius:999px;background:#fff;color:#0b132b;font-weight:600;transition:transform .08s ease,box-shadow .2s ease}
 nav.top a:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.08)}
 
-.btn{--bg:var(--accent-yellow);--fg:#111;display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:999px;border:none;cursor:pointer;background:#fff;color:var(--fg);font-weight:800;letter-spacing:.2px;text-decoration:none;box-shadow:0 12px 36px rgba(0,0,0,.22);transition:transform .08s ease,box-shadow .2s ease,opacity .2s ease}
+.btn{--bg:var(--accent-yellow);--fg:#111;display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:999px;border:none;cursor:pointer;background:var(--bg);color:var(--fg);font-weight:800;letter-spacing:.2px;text-decoration:none;box-shadow:0 12px 36px rgba(0,0,0,.22);transition:transform .08s ease,box-shadow .2s ease,opacity .2s ease}
 .btn:hover{transform:translateY(-1px);box-shadow:0 18px 40px rgba(0,0,0,.22)}
 .btn.secondary{--bg:#fff;--fg:#0b132b;border:2px solid #e8eefc}
 .btn.parques{--bg:#ffd166;--fg:#111;box-shadow:0 14px 36px rgba(255,209,102,.35)}
 .btn.mapa{--bg:var(--ok);--fg:#063;box-shadow:0 14px 36px rgba(6,214,160,.35)}
-.btn.danger{--bg:var(--accent-red);--fg:#fff}
+.btn.danger{--bg:#087442;--fg:#fff}
 
 .btnbar{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 
 /* FAB WhatsApp */
-.fab-wa{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--ok);color:#fff;
+.fab-wa{position:fixed;right:16px;bottom:16px;z-index:50;background:#087442;color:#fff;
   font-weight:800;text-decoration:none;padding:16px 22px;border-radius:999px;
   box-shadow:0 14px 32px rgba(0,0,0,.22)}
 .fab-wa:hover{transform:translateY(-1px)}
@@ -82,7 +82,8 @@ nav.top a:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.08)
 .card-body h3{margin:0 0 8px;font-size:clamp(20px,3.2vw,30px);color:var(--primary)}
 .card-body p{margin:6px 0;line-height:1.55}
 
-#map{height:460px;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+html{scroll-padding-top:var(--nav-height,130px)}
+#map{isolation:isolate;height:460px;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.06)}
 footer{text-align:center;padding:24px 20px 40px;color:#333}
 
 /* Animación de palmas */
@@ -126,7 +127,7 @@ footer{text-align:center;padding:24px 20px 40px;color:#333}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(6,214,160,.6)}70%{box-shadow:0 0 0 15px rgba(6,214,160,0)}100%{box-shadow:0 0 0 0 rgba(6,214,160,0)}}
 
 /* Temporadas */
-.season-bar{position:sticky;top:0;z-index:15;background:#ffd166;color:#111;padding:10px 14px;text-align:center;font-weight:800;letter-spacing:.2px}
+.season-bar{background:#ffd166;color:#111;padding:10px 14px;text-align:center;font-weight:800;letter-spacing:.2px}
 body[data-season="halloween"] .season-bar{background:#ff7a00;color:#22081a}
 body[data-season="navidad"] .season-bar{background:#0d7c3e;color:#fff}
 body[data-season="sanvalentin"] .season-bar{background:#ff5a8a;color:#fff}
@@ -157,7 +158,7 @@ body[data-season="sanvalentin"] .season-bar{background:#ff5a8a;color:#fff}
       <a class="btn" href="#tours">🚐 Ver Tours</a>
       <a class="btn parques" href="#parques">🎡 Parques</a>
       <a class="btn mapa" href="#mapa">🗺️ Ver Mapa</a>
-      <a class="btn danger" id="cta-whatsapp" href="#" target="_blank" rel="noopener">📲 Reservar por WhatsApp</a>
+      <a class="btn danger" id="cta-whatsapp" data-reserva href="https://wa.me/573154137032" target="_blank" rel="noopener">📲 Reservar por WhatsApp</a>
 
       <div class="reviews" style="align-items:center;gap:20px">
         <span style="background:#fff;color:#0b1d3a;padding:6px 12px;border-radius:999px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.15)">⭐ 4.9/5 – Según viajeros</span>
@@ -260,7 +261,7 @@ body[data-season="sanvalentin"] .season-bar{background:#ff5a8a;color:#fff}
     <ul style='line-height:1.7;margin:10px 0 0 18px'>
       <li><strong>Ahorra tiempo:</strong> recogida en <em>Hotel Campestre Montecarlo</em> y rutas optimizadas.</li>
       <li><strong>Vive lo auténtico:</strong> fincas cafeteras (Recua/Recuca), miradores y pueblos con historia.</li>
-      <li><strong>Tranquilidad total:</strong> guías locales, seguros básicos y soporte por WhatsApp.</li>
+      <li><strong>Tranquilidad total:</strong> soporte por WhatsApp.</li>
     </ul>
     <p style='margin-top:10px'>Más de <strong>cientos de viajeros</strong> nos recomiendan por la calidez del servicio y la organización. ¿Listo para tu próxima historia en el Eje Cafetero?</p>
   </section>
@@ -278,7 +279,7 @@ body[data-season="sanvalentin"] .season-bar{background:#ff5a8a;color:#fff}
       </div>
       <div style="background:#fff;border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.06)">
         <h3 style="margin-top:0;color:#0b1d3a">Experiencias auténticas</h3>
-        <p>Guías locales que te muestran el Quindío como nadie más.</p>
+        <p>Recorridos por pueblos y paisajes del Quindío.</p>
       </div>
     </div>
   </section>
@@ -296,7 +297,7 @@ body[data-season="sanvalentin"] .season-bar{background:#ff5a8a;color:#fff}
         <img src="parque_cafe.jpg" alt="Parque Nacional del Café">
         <h3>Parque Nacional del Café</h3>
         <p>Vive la adrenalina en montañas rusas y atracciones únicas en el corazón del Eje Cafetero, mientras disfrutas la cultura del café en cada rincón.</p>
-        <p><a class="btn danger" href="https://wa.me/573154137032?text=Hola%20quiero%20reservar%20Parque%20Nacional%20del%20Café" target="_blank" rel="noopener">📲 Reservar ahora</a></p>
+        <p><a class="btn danger" data-reserva href="https://wa.me/573154137032" target="_blank" rel="noopener">📲 Reservar ahora</a></p>
         <p>Montañas rusas, teleférico, shows culturales e historia cafetera.</p>
       </article>
 
@@ -304,7 +305,7 @@ body[data-season="sanvalentin"] .season-bar{background:#ff5a8a;color:#fff}
         <img src="panaca.jpg" alt="Panaca">
         <h3>Panaca</h3>
         <p>Conecta con el campo colombiano: más de 4.500 animales, shows interactivos y experiencias educativas para toda la familia.</p>
-        <p><a class="btn danger" href="https://wa.me/573154137032?text=Hola%20quiero%20reservar%20Panaca" target="_blank" rel="noopener">📲 Reservar ahora</a></p>
+        <p><a class="btn danger" data-reserva href="https://wa.me/573154137032" target="_blank" rel="noopener">📲 Reservar ahora</a></p>
         <p>Interacción con animales, shows agropecuarios y senderos rurales.</p>
       </article>
 
@@ -312,7 +313,7 @@ body[data-season="sanvalentin"] .season-bar{background:#ff5a8a;color:#fff}
         <img src="arrieros.jpg" alt="Parque de los Arrieros">
         <h3>Parque de los Arrieros</h3>
         <p>Diversión, tradición y cultura en un solo lugar. Disfruta de shows típicos, humor campesino y actividades que celebran la identidad cafetera.</p>
-        <p><a class="btn danger" href="https://wa.me/573154137032?text=Hola%20quiero%20reservar%20Parque%20de%20los%20Arrieros" target="_blank" rel="noopener">📲 Reservar ahora</a></p>
+        <p><a class="btn danger" data-reserva href="https://wa.me/573154137032" target="_blank" rel="noopener">📲 Reservar ahora</a></p>
         <p>Cultura arriera, humor, shows en vivo y recorridos típicos.</p>
       </article>
 
@@ -343,17 +344,17 @@ body[data-season="sanvalentin"] .season-bar{background:#ff5a8a;color:#fff}
       <div style="background:#fff;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.08);padding:20px">
         <h3>Tour Cafetero Premium</h3>
         <p>Conoce fincas cafeteras, vive la experiencia del café y disfruta de paisajes únicos.</p>
-        <a class="btn parques" href="https://wa.me/573000000000" target="_blank" rel="noopener">Reservar</a>
+        <a class="btn parques" data-reserva href="https://wa.me/573154137032" target="_blank" rel="noopener">Reservar</a>
       </div>
       <div style="background:#fff;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.08);padding:20px">
         <h3>Cocora + Salento Express</h3>
         <p>Disfruta del Valle de Cocora y el encanto de Salento en un recorrido optimizado.</p>
-        <a class="btn parques" href="https://wa.me/573000000000" target="_blank" rel="noopener">Reservar</a>
+        <a class="btn parques" data-reserva href="https://wa.me/573154137032" target="_blank" rel="noopener">Reservar</a>
       </div>
       <div style="background:#fff;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.08);padding:20px">
         <h3>Experiencia Completa Quindío 3 días</h3>
-        <p>Un plan todo incluido con transporte, guías y experiencias auténticas.</p>
-        <a class="btn parques" href="https://wa.me/573000000000" target="_blank" rel="noopener">Reservar</a>
+        <p>Cotiza el transporte para recorrer el Quindío durante tres días.</p>
+        <a class="btn parques" data-reserva href="https://wa.me/573154137032" target="_blank" rel="noopener">Reservar</a>
       </div>
     </div>
   </section>
@@ -370,7 +371,7 @@ body[data-season="sanvalentin"] .season-bar{background:#ff5a8a;color:#fff}
         <img src="domo.jpg" alt="Domo Aves y Café">
         <h3>Domo Aves & Café</h3>
         <p>Un espacio mágico para admirar aves exóticas y compartir con la naturaleza en libertad.</p>
-        <p><a class="btn danger" href="https://wa.me/573154137032?text=Hola%20quiero%20reservar%20Domo%20Aves%20%26%20Caf%C3%A9" target="_blank" rel="noopener">📲 Reservar ahora</a></p>
+        <p><a class="btn danger" data-reserva href="https://wa.me/573154137032" target="_blank" rel="noopener">📲 Reservar ahora</a></p>
         <p>Un domo interactivo lleno de aves de colores. Vive la magia de la naturaleza mientras disfrutas del café más fresco.</p>
       </article>
       <article class="park-card">
@@ -382,7 +383,7 @@ body[data-season="sanvalentin"] .season-bar{background:#ff5a8a;color:#fff}
         <img src="terminal.jpg" alt="Terminal de Transportes de Armenia">
         <h3>Terminal de Transportes</h3>
         <p>El punto de conexión para tus viajes por el Quindío y Colombia. Seguro, cómodo y central.</p>
-        <p><a class="btn danger" href="https://wa.me/573154137032?text=Hola%20quiero%20reservar%20Terminal%20de%20Transportes" target="_blank" rel="noopener">📲 Reservar ahora</a></p>
+        <p><a class="btn danger" data-reserva href="https://wa.me/573154137032" target="_blank" rel="noopener">📲 Reservar ahora</a></p>
         <p>Conexión ágil a todo el Quindío y ciudades cercanas. Fácil acceso para que tu viaje inicie sin complicaciones.</p>
       </article>
     </div>
@@ -391,8 +392,7 @@ body[data-season="sanvalentin"] .season-bar{background:#ff5a8a;color:#fff}
   <section id="contacto" class="section">
     <h2>Contacto</h2>
     <p><strong>Punto de salida:</strong> Hotel Campestre Montecarlo (Quindío)</p>
-    <p>WhatsApp: <a id="contact-whatsapp" href="#" target="_blank" rel="noopener">573154137032</a></p>
-    <p>Email: <a id="contact-email" href="#">Agregar correo</a></p>
+    <p>WhatsApp: <a id="contact-whatsapp" data-reserva href="https://wa.me/573154137032" target="_blank" rel="noopener">573154137032</a></p>
   </section>
 
   <section id="faq" class="section">
@@ -400,7 +400,7 @@ body[data-season="sanvalentin"] .season-bar{background:#ff5a8a;color:#fff}
     <div style="max-width:800px;margin:auto;text-align:left">
       <p><strong>¿El transporte es seguro?</strong><br> Sí, contamos con transporte autorizado y conductores profesionales.</p>
       <p><strong>¿Qué pasa si llueve?</strong><br> Adaptamos los recorridos para que disfrutes sin contratiempos.</p>
-      <p><strong>¿Incluye seguro de viaje?</strong><br> Sí, todos nuestros planes incluyen seguro de viaje obligatorio.</p>
+      <p><strong>¿Qué cubre la cotización?</strong><br> Solo transporte turístico. Entradas, alimentación, guías y actividades se pagan por separado.</p>
       <p><strong>¿Puedo viajar en familia?</strong><br> Claro, tenemos opciones ideales para familias y grupos.</p>
     </div>
   </section>
@@ -414,7 +414,7 @@ body[data-season="sanvalentin"] .season-bar{background:#ff5a8a;color:#fff}
 
 </main>
 
-<footer style="background:linear-gradient(180deg,#ff7a00 0%,#ffb703 18%,#0f244e 62%,#0b1d3a 100%);color:#fff;padding:40px 20px;text-align:center">
+<footer style="background:linear-gradient(180deg,#ff7a00 0%,#ffb703 18%,#0f244e 62%,#0b1d3a 100%);color:#fff;padding:40px 20px 110px;text-align:center">
   <section id='instagram' style='margin:24px auto 28px;max-width:980px'>
     <h3 style="color:#ffd166">Síguenos en Instagram</h3>
     <p>@juanditour — novedades, fotos de viajeros y promociones.</p>
@@ -425,23 +425,10 @@ body[data-season="sanvalentin"] .season-bar{background:#ff5a8a;color:#fff}
   </section>
 
   <section id="fb-reviews" style="margin:32px auto;max-width:700px;text-align:center">
-    <h3 style="margin-bottom:12px;color:#ffd166">Lee más reseñas reales en nuestro Facebook</h3>
-    <div id="fb-root"></div>
-    <script async defer crossorigin="anonymous" 
-      src="https://connect.facebook.net/es_LA/sdk.js#xfbml=1&version=v19.0"></script>
-    <div class="fb-page" 
-         data-href="https://www.facebook.com/hotelcampestremontecarlo" 
-         data-tabs="reviews" 
-         data-width="500" 
-         data-height="500" 
-         data-small-header="false" 
-         data-adapt-container-width="true" 
-         data-hide-cover="false" 
-         data-show-facepile="true">
-      <blockquote cite="https://www.facebook.com/hotelcampestremontecarlo" class="fb-xfbml-parse-ignore">
-        <a href="https://www.facebook.com/hotelcampestremontecarlo">Hotel Campestre Montecarlo</a>
-      </blockquote>
-    </div>
+    <h3 style="margin-bottom:12px;color:#ffd166">Hotel Campestre Montecarlo en Facebook</h3>
+    <a class="btn secondary" href="https://www.facebook.com/hotelcampestremontecarlo" target="_blank" rel="noopener">Ver página del hotel</a>
+    <button class="btn secondary" type="button" id="reviews">Mostrar reseñas aquí</button>
+    <div id="reviews-panel"></div>
   </section>
 
   <small style="display:block;margin-top:18px">🚐 Transporte Turístico Autorizado – Confianza garantizada en cada recorrido</small>
@@ -453,14 +440,12 @@ body[data-season="sanvalentin"] .season-bar{background:#ff5a8a;color:#fff}
   </div>
 </footer>
 
-<a class="fab-wa pulse" id="fab-whatsapp" href="#" target="_blank" rel="noopener" aria-label="Reservar por WhatsApp">
+<a class="fab-wa pulse" id="fab-whatsapp" data-reserva href="https://wa.me/573154137032" target="_blank" rel="noopener" aria-label="Reservar por WhatsApp">
   <span class="wa-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
     <path d="M12 2a10 10 0 0 0-8.94 14.56L2 22l5.6-1.49A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 6.86 12.14l-.2.3a8 8 0 0 1-10.7 2.3l-.3-.2-.2.06-2.74.73.73-2.74.06-.2-.2-.3A8 8 0 0 1 12 4Zm-3.18 3.82c.2 0 .46.01.71.54l.5 1.1c.07.14.12.3.02.47-.16.28-.34.46-.5.62-.17.18-.34.34-.15.68.18.34.8 1.3 1.86 2.1 1.27.92 2.27 1.22 2.6 1.34.33.12.53.1.72-.12.2-.22.83-.97 1.05-1.24.22-.27.42-.22.71-.13.3.1 1.9.9 2.22 1.06.31.16.52.24.6.38.08.14.08.82-.19 1.6-.27.78-1.54 1.48-2.11 1.52-.57.04-1.07-.06-1.77-.28A12.4 12.4 0 0 1 9.9 15.5c-1.3-1.02-2.1-2.24-2.36-2.6-.26-.36-.63-.96-.74-1.56-.1-.6.09-1.12.2-1.36.11-.24.26-.33.45-.4.2-.07.37-.1.37-.1Z"/>
   </svg></span>Reservar
 </a>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (() => {
   'use strict';
@@ -481,25 +466,13 @@ body[data-season="sanvalentin"] .season-bar{background:#ff5a8a;color:#fff}
     }
   })();
 
-  /* 1) Contacto / WhatsApp / QR */
-  const CONTACT = { whatsappIntl: '573154137032', email: '' };
-  const waUrl = CONTACT.whatsappIntl
-    ? `https://wa.me/${CONTACT.whatsappIntl}?text=${encodeURIComponent('Hola Juandi Tour, quiero reservar un recorrido')}`
-    : '#';
-
-  (function contactAndQR(){
-    const waBtn=document.getElementById('cta-whatsapp'), waA=document.getElementById('contact-whatsapp');
-    if(waBtn) waBtn.href=waUrl;
-    if(waA){waA.href=waUrl; waA.textContent=CONTACT.whatsappIntl||'Agregar número';}
-    const mailA=document.getElementById('contact-email'); if(mailA) mailA.href=CONTACT.email?`mailto:${CONTACT.email}`:'#';
-    const waFab=document.getElementById('fab-whatsapp'); if(waFab) waFab.href=waUrl;
-
-    // QR dinámico del dominio actual (fallback: imagen estática ya presente arriba)
-    const qrDiv = document.getElementById('qr-unico');
-    if(window.QRCode && qrDiv){
-      new QRCode(qrDiv, {text: window.location.href.split('#')[0], width: 160, height: 160});
-    }
-  })();
+  const nav = document.querySelector('nav.top');
+  function ajustarMenu(){
+    document.documentElement.style.setProperty('--nav-height', (nav.offsetHeight + 12) + 'px');
+  }
+  ajustarMenu();
+  if (window.ResizeObserver) new ResizeObserver(ajustarMenu).observe(nav);
+  else window.addEventListener('resize', ajustarMenu);
 
   /* 2) Data de imágenes */
   const IMG = {
@@ -515,24 +488,24 @@ body[data-season="sanvalentin"] .season-bar{background:#ff5a8a;color:#fff}
   const tours = [
     { id:"tour-cocora-salento", title:"City Tour Opción 1 – Cocora y Salento",
       summary:"Vive una aventura mágica entre las imponentes Palmas de Cera en el Valle de Cocora 🌴✨ y déjate enamorar por el encanto colonial de Salento.",
-      schedule:"Salida 8:00 AM | Regreso 5:00 PM", duration:"Día completo", includes:["Transporte","Guía local","Tiempo para fotos"], image:IMG.cocora },
+      schedule:"Salida 8:00 AM | Regreso 5:00 PM", duration:"Día completo",  image:IMG.cocora },
     { id:"tour-filandia-recua", title:"City Tour Opción 2 – Filandia y Recua (Finca Cafetera) con Quimbaya opcional",
       summary:"Descubre la autenticidad de Filandia y sus miradores espectaculares, y siente la tradición cafetera con la experiencia cultural de la Recua.",
-      schedule:"Salida 8:00 AM", duration:"Medio día – Día completo", includes:["Transporte","Guía especializado"], image:IMG.filandia },
+      schedule:"Salida 8:00 AM", duration:"Medio día – Día completo",  image:IMG.filandia },
     { id:"tour-recuca-casa", title:"City Tour Opción 3 – Recuca (Finca Cafetera), Casa al Revés y Pueblo",
       summary:"Sumérgete en la cultura cafetera: aprende, ríe y disfruta en Recuca ☕. Luego, vive la experiencia más divertida en la Casa al Revés, ideal para fotos creativas.",
-      schedule:"Salida 8:00 AM", duration:"Medio día", includes:["Transporte","Guía"], image:IMG.recuca },
+      schedule:"Salida 8:00 AM", duration:"Medio día",  image:IMG.recuca },
     { id:"tour-termas", title:"Termales",
       summary:"Relájate entre cascadas y montañas mientras disfrutas de las aguas termales de Santa Rosa. El plan perfecto para desconectar y recargar energía.",
-      schedule:"Turno recomendado: 8:00 AM", duration:"2h 30m aprox.", includes:["Transporte","Guía"], image:IMG.termales },
+      schedule:"Turno recomendado: 8:00 AM", duration:"2h 30m aprox.",  image:IMG.termales },
     { id:"tour-balsaje", title:"¡Nuevo! Balsaje por el Río La Vieja",
       summary:"Navega en balsas de guadua por el Río La Vieja 🚣‍♂️ con paisajes cafeteros, naturaleza exuberante y baño opcional.",
-      schedule:"Salida 8:00 AM | Regreso 3:30 PM aprox.", duration:"Medio día – Día completo", includes:["Transporte","Guía fluvial","Chaleco","Seguro básico"], image:IMG.balsaje },
+      schedule:"Salida 8:00 AM | Regreso 3:30 PM aprox.", duration:"Medio día – Día completo",  image:IMG.balsaje },
     { id:"tour-ukumari", title:"Bioparque Ukumarí",
       summary:"Un recorrido único en el Bioparque Ukumarí 🐾 donde la naturaleza, la conservación y el aprendizaje se encuentran. Perfecto para disfrutar en familia.",
       schedule:"Salida 8:00 AM desde Hotel Campestre Montecarlo | Regreso 2:00 PM aprox.",
       duration:"Medio día",
-      includes:["Transporte","Guía especializado"],
+
       image:IMG.ukumari }
   ];
 
@@ -553,15 +526,15 @@ body[data-season="sanvalentin"] .season-bar{background:#ff5a8a;color:#fff}
           <p>${t.summary}</p>
           ${t.schedule?`<p><strong>Horario:</strong> ${t.schedule}</p>`:''}
           ${t.duration?`<p><strong>Duración:</strong> ${t.duration}</p>`:''}
-          ${t.includes?.length?`<p><strong>Incluye:</strong> ${t.includes.join(', ')}</p>`:''}
-          <p><a class="btn danger" href="https://wa.me/${CONTACT.whatsappIntl}?text=${encodeURIComponent('Hola quiero reservar el tour ' + t.title)}" target="_blank" rel="noopener">📲 Reservar ahora</a></p>
+          <p><strong>Servicio:</strong> Solo transporte turístico.</p>
+          <p><a class="btn danger" data-reserva href="https://wa.me/573154137032" target="_blank" rel="noopener">📲 Reservar ahora</a></p>
         </div>`;
       box.appendChild(sec);
     });
   })();
 
   /* 5) Mapa con rutas (incluye Recua) */
-  (function initMap(){
+  function initMap(){
     if (!window.L) return;
     const P = {
       "Hotel Campestre Montecarlo":[4.566,-75.751],
@@ -587,7 +560,7 @@ body[data-season="sanvalentin"] .season-bar{background:#ff5a8a;color:#fff}
       const pts=arr.map(p=>P[p]);
       L.polyline(pts,{color:colors[i%colors.length],weight:4,opacity:.85}).addTo(map); i++;
     });
-  })();
+  }
 
   /* 6) Carrusel de testimonios robusto */
   (function testimonios(){
@@ -605,6 +578,60 @@ body[data-season="sanvalentin"] .season-bar{background:#ff5a8a;color:#fff}
     window.addEventListener('resize', ()=>{ idx=0; track.style.transform='translateX(0)'; });
   })();
 
+  // Los enlaces HTML siguen disponibles aunque falle JavaScript.
+  const telefono = document.getElementById('contact-whatsapp').textContent.trim();
+  document.querySelectorAll('[data-reserva]').forEach(link => {
+    const titulo = link.closest('article, .card-body, #paquetes > div > div')?.querySelector('h3');
+    const destino = titulo ? ' para ' + titulo.textContent.trim() : '';
+    const mensaje = 'Hola JUANDI TOUR, quiero cotizar transporte turístico' + destino + '.';
+    link.href = 'https://wa.me/' + telefono + '?text=' + encodeURIComponent(mensaje);
+  });
+
+  // Las integraciones se cargan después del catálogo y de las reservas.
+  function recurso(url, css = false){
+    return new Promise((resolve, reject) => {
+      const el = document.createElement(css ? 'link' : 'script');
+      el.onload = resolve;
+      el.onerror = reject;
+      if (css) {
+        el.rel = 'stylesheet';
+        el.href = url;
+      } else el.src = url;
+      document.head.append(el);
+    });
+  }
+
+  const leaflet = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.';
+  Promise.all([recurso(leaflet + 'css', true), recurso(leaflet + 'js')])
+    .then(initMap).catch(() => {
+      document.getElementById('map').hidden = true;
+      document.querySelector('.map-legend').textContent = 'Mapa interactivo no disponible. Consulta el mapa ilustrado a continuación.';
+    });
+
+  const qr = document.getElementById('qr-unico');
+  const direccion = location.href.split('#')[0];
+  recurso('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js')
+    .then(() => new QRCode(qr, {text: direccion, width: 160, height: 160}))
+    .catch(() => {
+      const enlace = document.createElement('a');
+      enlace.href = direccion;
+      enlace.className = 'btn secondary';
+      enlace.textContent = 'Abrir página web';
+      qr.replaceChildren(enlace);
+    });
+
+  document.getElementById('reviews').addEventListener('click', event => {
+    const frame = document.createElement('iframe');
+    frame.title = 'Reseñas del Hotel Campestre Montecarlo';
+    frame.width = Math.min(500, document.getElementById('reviews-panel').clientWidth);
+    frame.height = 500;
+    frame.style.maxWidth = '100%';
+    frame.src = 'https://www.facebook.com/plugins/page.php?tabs=reviews&height=500&width=' +
+      frame.width + '&href=' + encodeURIComponent('https://www.facebook.com/hotelcampestremontecarlo');
+    document.getElementById('reviews-panel').append(frame);
+    event.currentTarget.hidden = true;
+    event.currentTarget.style.display = 'none';
+  });
 })();
 </script>
 </body>
